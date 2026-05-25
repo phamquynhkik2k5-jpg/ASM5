@@ -1,0 +1,63 @@
+@model Book
+
+@{
+    ViewData["Title"] = "Them sach";
+}
+
+<section class="management-card">
+    <h1>Them sach moi</h1>
+    <p>Nhap thong tin sach va dung URL anh hoac ten file anh trong thu muc wwwroot/Content/ImageBooks.</p>
+
+    <form asp-action="Create" class="row g-3 mt-1">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="col-md-6">
+            <label asp-for="Title" class="form-label">Ten sach</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="Author" class="form-label">Tac gia</label>
+            <input asp-for="Author" class="form-control" />
+            <span asp-validation-for="Author" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="Price" class="form-label">Gia</label>
+            <input asp-for="Price" class="form-control" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-8">
+            <label asp-for="Image" class="form-label">URL hoac ten file anh</label>
+            <input asp-for="Image" class="form-control" placeholder="vi-du: https://... hoac sach-01.jpg" />
+            <span asp-validation-for="Image" class="text-danger"></span>
+        </div>
+
+        <div class="col-12">
+            <label asp-for="CategoryId" class="form-label">Chu de</label>
+            <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId">
+                <option value="">-- Chon chu de --</option>
+            </select>
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+        </div>
+
+        <div class="col-12">
+            <label asp-for="Description" class="form-label">Mo ta</label>
+            <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Luu</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Quay lai</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

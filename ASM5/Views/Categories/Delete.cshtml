@@ -1,0 +1,27 @@
+@model Category
+
+@{
+    ViewData["Title"] = "Xoa chu de";
+}
+
+<section class="management-card">
+    <h1>Xoa chu de</h1>
+    <p>Ban co chac muon xoa chu de nay khong?</p>
+
+    <div class="info-list mt-4">
+        <div class="info-item">
+            <strong>Ten chu de</strong>
+            <span>@Model.CategoryName</span>
+        </div>
+        <div class="info-item">
+            <strong>So sach hien co</strong>
+            <span>@Model.Books.Count</span>
+        </div>
+    </div>
+
+    <form asp-action="Delete" class="mt-4 d-flex gap-2">
+        <input type="hidden" asp-for="CategoryId" />
+        <button type="submit" class="btn btn-danger">Xoa</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Huy</a>
+    </form>
+</section>

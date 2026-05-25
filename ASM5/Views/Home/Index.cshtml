@@ -1,0 +1,108 @@
+@model HomeIndexViewModel
+
+@{
+    ViewData["Title"] = "Trang chu";
+    var totalBooks = Model.Categories.Sum(c => c.BookCount);
+}
+
+<section class="store-shell">
+    <aside class="catalog-sidebar">
+        <div class="sidebar-card">
+            <div class="sidebar-title">Chu de</div>
+
+            <a class="sidebar-link @(Model.SelectedCategoryId == null ? "active" : "")"
+               asp-controller="Home"
+               asp-action="Index">
+                <span>Tat ca sach</span>
+                <strong>@totalBooks</strong>
+            </a>
+
+            @foreach (var category in Model.Categories)
+            {
+                <a class="sidebar-link @(Model.SelectedCategoryId == category.CategoryId ? "active" : "")"
+                   asp-controller="Home"
+                   asp-action="Index"
+                   asp-route-categoryId="@category.CategoryId">
+                    <span>@category.CategoryName</span>
+                    <strong>@category.BookCount</strong>
+                </a>
+            }
+        </div>
+
+        <div class="sidebar-card sidebar-note">
+            <div class="sidebar-title">Thong ke</div>
+            <div class="note-item">
+                <span>So chu de</span>
+                <strong>@Model.Categories.Count</strong>
+            </div>
+            <div class="note-item">
+                <span>So sach dang hien</span>
+                <strong>@Model.Books.Count</strong>
+            </div>
+        </div>
+    </aside>
+
+    <section class="catalog-main">
+        <div class="catalog-toolbar">
+            <div>
+                <p class="catalog-kicker">Trang chu</p>
+                <h1>Nha sach BookDB</h1>
+                <p class="catalog-subtitle">
+                    @(Model.SelectedCategoryId == null
+                        ? "Danh sach sach duoc lay truc tiep tu database."
+                        : "Dang loc sach theo chu de da chon tu database.")
+                </p>
+            </div>
+
+            <div class="toolbar-actions">
+                <a class="btn btn-outline-secondary" asp-controller="Categories" asp-action="Index">Quan ly chu de</a>
+                <a class="btn btn-success" asp-controller="Books" asp-action="Create">Them moi</a>
+            </div>
+        </div>
+
+        @if (Model.Books.Count == 0)
+        {
+            <div class="empty-panel">
+                <h3>Chua co sach trong danh muc nay</h3>
+                <p>Hay them sach moi trong trang quan ly de giao dien hien thi du lieu.</p>
+            </div>
+        }
+        else
+        {
+            <div class="catalog-grid">
+                @foreach (var book in Model.Books)
+                {
+                    var imageUrl = book.Image.StartsWith("http://") || book.Image.StartsWith("https://")
+                        ? book.Image
+                        : Url.Content($"~/Content/ImageBooks/{book.Image}");
+
+                    <article class="catalog-book">
+                        <a class="catalog-book-image" asp-controller="Books" asp-action="Details" asp-route-id="@book.Id">
+                            <img src="@imageUrl" alt="@book.Title" />
+                        </a>
+
+                        <div class="catalog-book-body">
+                            <div class="catalog-book-topline">
+                                <span class="catalog-chip">@book.Category?.CategoryName</span>
+                                <span class="catalog-price">@book.Price.ToString("N0") VND</span>
+                            </div>
+
+                            <h3>
+                                <a asp-controller="Books" asp-action="Details" asp-route-id="@book.Id">@book.Title</a>
+                            </h3>
+                            <p class="catalog-author">@book.Author</p>
+                            <p class="catalog-desc">
+                                @(book.Description.Length > 92 ? $"{book.Description[..92]}..." : book.Description)
+                            </p>
+
+                            <div class="catalog-book-actions">
+                                <a class="btn btn-primary btn-sm" asp-controller="Books" asp-action="Details" asp-route-id="@book.Id">Chi tiet</a>
+                                <a class="btn btn-outline-secondary btn-sm" asp-controller="Books" asp-action="Edit" asp-route-id="@book.Id">Sua</a>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+</section>

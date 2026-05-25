@@ -1,0 +1,107 @@
+@model BookDetailsViewModel
+
+@{
+    ViewData["Title"] = "Chi tiet sach";
+    var book = Model.Book;
+    var imageUrl = book.Image.StartsWith("http://") || book.Image.StartsWith("https://")
+        ? book.Image
+        : Url.Content($"~/Content/ImageBooks/{book.Image}");
+    var oldPrice = Math.Round(book.Price * 1.18m, 0);
+    var discount = oldPrice > 0 ? Math.Round((oldPrice - book.Price) / oldPrice * 100, 0) : 0;
+}
+
+<section class="detail-page">
+    <div class="detail-hero detail-hero-compact">
+        <div class="detail-cover compact-cover">
+            <img src="@imageUrl" alt="@book.Title" />
+        </div>
+
+        <div class="detail-summary compact-summary">
+            <div class="detail-breadcrumb">THONG TIN CHI TIET SACH</div>
+            <h1>@book.Title</h1>
+
+            <div class="detail-inline-meta">
+                <span>Nha cung cap: <strong>BookDB Store</strong></span>
+                <span>Tac gia: <strong>@book.Author</strong></span>
+                <span>Chu de: <strong>@book.Category?.CategoryName</strong></span>
+            </div>
+
+            <div class="price-line">
+                <span class="detail-highlight-price">@book.Price.ToString("N0") VND</span>
+                <span class="old-price">@oldPrice.ToString("N0") VND</span>
+                <span class="discount-badge">-@discount%</span>
+            </div>
+
+            <div class="delivery-grid">
+                <div class="delivery-item">
+                    <span>Giao den</span>
+                    <strong>Quan 12, TP.HCM</strong>
+                </div>
+                <div class="delivery-item">
+                    <span>Giao hang tu</span>
+                    <strong>Kho sach ASM5</strong>
+                </div>
+            </div>
+
+            <div class="quantity-row">
+                <label for="qtyBox">So luong</label>
+                <div class="quantity-box">
+                    <button type="button">-</button>
+                    <input id="qtyBox" type="text" value="1" readonly />
+                    <button type="button">+</button>
+                </div>
+            </div>
+
+            <p class="detail-copy">@book.Description</p>
+
+            <div class="detail-cta-row detail-shop-actions">
+                <a class="btn btn-outline-secondary cart-btn" asp-action="Edit" asp-route-id="@book.Id">Them vao gio hang</a>
+                <a class="btn btn-primary buy-btn" asp-controller="Home" asp-action="Index" asp-route-categoryId="@book.CategoryId">Mua ngay</a>
+            </div>
+
+            <div class="detail-facts">
+                <div class="fact-box">
+                    <span>Ma sach</span>
+                    <strong>#@book.Id</strong>
+                </div>
+                <div class="fact-box">
+                    <span>Tinh trang</span>
+                    <strong>Con hang</strong>
+                </div>
+                <div class="fact-box">
+                    <span>Nguon du lieu</span>
+                    <strong>SQL Server</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.RelatedBooks.Any())
+    {
+        <div class="related-strip">
+            <div class="related-header">
+                <h3>Sach cung chu de</h3>
+                <a asp-controller="Home" asp-action="Index" asp-route-categoryId="@book.CategoryId">Xem tat ca</a>
+            </div>
+
+            <div class="related-row">
+                @foreach (var related in Model.RelatedBooks)
+                {
+                    var relatedImage = related.Image.StartsWith("http://") || related.Image.StartsWith("https://")
+                        ? related.Image
+                        : Url.Content($"~/Content/ImageBooks/{related.Image}");
+
+                    <article class="related-inline-card">
+                        <img src="@relatedImage" alt="@related.Title" />
+                        <div class="related-inline-body">
+                            <h4>@related.Title</h4>
+                            <p>@related.Author</p>
+                            <strong>@related.Price.ToString("N0") VND</strong>
+                            <a class="btn btn-primary btn-sm mt-3" asp-action="Details" asp-route-id="@related.Id">Chi tiet</a>
+                        </div>
+                    </article>
+                }
+            </div>
+        </div>
+    }
+</section>
